@@ -67,8 +67,19 @@ There is no `average_rating` column and no `latest_review` column. They are
 answers, not facts. The database stores what happened; the backend computes
 what it means every time the page asks.
 
+## Live
+
+<https://zomato-lite-rosy.vercel.app>
+
 ## Deploy
 
-Import the GitHub repository into Vercel, add `DATABASE_URL` to the project's
-environment variables, and deploy. Without that variable the build can succeed
-while every page that needs data fails at runtime.
+The Vercel project is `zomato-lite`. `DATABASE_URL` is set for production,
+preview and development, so the build has the connection string at runtime.
+
+This deployment was made with the Vercel CLI from this folder. To make every
+GitHub push deploy automatically, connect the repository in the Vercel
+dashboard under **Project → Settings → Git**. That step needs a GitHub login
+connection on the Vercel account, which cannot be created from a token.
+
+Without `DATABASE_URL`, the build can succeed while every page that needs data
+fails at runtime with a 500 and "Could not load this restaurant."
