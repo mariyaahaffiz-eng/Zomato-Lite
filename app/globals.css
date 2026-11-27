@@ -1,35 +1,179 @@
 @import "tailwindcss";
 
-@theme {
-  --color-paper: #faf8f4;
-  --color-ink: #1b1a18;
-  --color-muted: #746d64;
-  --color-line: #e6dfd5;
-  --color-accent: #b0522c;
-  --color-accent-soft: #f2e6dc;
+/* Manual theme switching: the .dark class is set before paint by the script in layout.tsx. */
+@custom-variant dark (&:where(.dark, .dark *));
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+:root {
+  /* Core palette — warm neutral canvas, deep ink, one crimson accent. */
+  --canvas: #fbf8f4;
+  --surface: #ffffff;
+  --surface-muted: #f4eee7;
+  --ink: #211c19;
+  --muted: #685e56;
+  --line: #e6ddd3;
+  --accent: #b8322a;
+  --accent-hover: #9c2821;
+  --accent-foreground: #ffffff;
+  --accent-soft: #fbe9e5;
+  --link: #9e2b23;
+  --rating: #1f6f50;
+  --rating-foreground: #ffffff;
+  --rating-text: #1f6f50;
+  --focus: #b8322a;
+
+  /* Two shadow levels only: resting cards and lifted cards. */
+  --card-shadow: 0 1px 2px rgb(33 28 25 / 0.04),
+    0 10px 30px -18px rgb(33 28 25 / 0.28);
+  --lift-shadow: 0 2px 4px rgb(33 28 25 / 0.05),
+    0 20px 45px -22px rgb(33 28 25 / 0.35);
+
+  --font-sans-stack: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     Helvetica, Arial, sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
-    "Times New Roman", serif;
+  --font-display-stack: "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, "Times New Roman", serif;
 }
 
-html {
-  background-color: var(--color-paper);
+.dark {
+  --canvas: #141110;
+  --surface: #1e1917;
+  --surface-muted: #27211d;
+  --ink: #f7f1eb;
+  --muted: #b9ada3;
+  --line: #3a312b;
+  --accent: #c23e32;
+  --accent-hover: #d45144;
+  --accent-foreground: #ffffff;
+  --accent-soft: #3a211d;
+  --link: #f09186;
+  --rating: #1f6f50;
+  --rating-foreground: #ffffff;
+  --rating-text: #7fd3aa;
+  --focus: #f09186;
+
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.35),
+    0 12px 30px -18px rgb(0 0 0 / 0.8);
+  --lift-shadow: 0 2px 4px rgb(0 0 0 / 0.4),
+    0 22px 48px -22px rgb(0 0 0 / 0.9);
 }
 
-body {
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-link: var(--link);
+  --color-rating: var(--rating);
+  --color-rating-foreground: var(--rating-foreground);
+  --color-rating-text: var(--rating-text);
+  --color-focus: var(--focus);
+
+  --font-sans: var(--font-sans-stack);
+  --font-display: var(--font-display-stack);
+  --font-serif: var(--font-display-stack);
+
+  /* Type scale: display, h1, h2, h3, body, small, label. */
+  --text-display: clamp(2.75rem, 6vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.04em;
+  --text-h1: clamp(2rem, 4vw, 3rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(1.5rem, 2.5vw, 1.875rem);
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.125rem;
+  --text-h3--line-height: 1.4;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.08em;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+
+  --shadow-card: var(--card-shadow);
+  --shadow-lift: var(--lift-shadow);
 }
 
-::selection {
-  background: var(--color-accent-soft);
-}
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--line);
+  }
 
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
+  html {
+    background-color: var(--canvas);
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans-stack);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  /* We render our own clear button, so hide the browser's duplicate. */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }

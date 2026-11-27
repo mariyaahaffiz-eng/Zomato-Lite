@@ -30,22 +30,47 @@ for (const statement of statements) {
 
 console.log("Schema applied and seed data inserted.\n");
 
-const restaurants = await sql.query(
-  "SELECT id, name, cuisine, area FROM restaurants ORDER BY id",
-);
-const reviews = await sql.query(
-  "SELECT id, restaurant_id, rating, comment, created_at FROM reviews ORDER BY id",
-);
+const [counts] = await sql.query(`
+  SELECT
+    (SELECT COUNT(*)::int FROM restaurants) AS restaurants,
+    (SELECT COUNT(*)::int FROM menu_items)  AS menu_items,
+    (SELECT COUNT(*)::int FROM reviews)     AS reviews
+`);
+console.log("row counts");
+console.table(counts);
 
+const restaurants = await sql.query(`
+  SELECT id, name, cuisine, area, price_for_two, is_veg
+  FROM restaurants
+  ORDER BY id
+`);
 console.log("restaurants");
 console.table(restaurants);
 
+const menus = await sql.query(`
+  SELECT
+    restaurant_id,
+    COUNT(*)::int  AS items,
+    MIN(price)::int AS cheapest,
+    MAX(price)::int AS priciest
+  FROM menu_items
+  GROUP BY restaurant_id
+  ORDER BY restaurant_id
+`);
+console.log("menu items per restaurant");
+console.table(menus);
+
+const reviews = await sql.query(`
+  SELECT id, restaurant_id, rating, helpful_count, created_at
+  FROM reviews
+  ORDER BY id
+`);
 console.log("reviews");
 console.table(reviews);
 
 console.log(
-  "\nNotice: there is no average_rating column and no latest_review column.",
+  "\nNotice: there is still no average_rating column and no latest_review column.",
 );
 console.log(
-  "Both are computed from these review rows every time the page asks for them.",
+  "Both are computed from these review rows every time a page asks for them.",
 );

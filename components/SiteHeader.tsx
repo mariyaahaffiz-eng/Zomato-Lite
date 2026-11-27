@@ -1,0 +1,45 @@
+import Link from "next/link";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { UtensilsIcon } from "@/components/Icons";
+
+export function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <Link
+          href="/"
+          className="flex min-h-11 items-center gap-2.5 rounded-lg"
+        >
+          <span
+            className="grid h-9 w-9 place-items-center rounded-xl bg-accent text-accent-foreground"
+            aria-hidden="true"
+          >
+            <UtensilsIcon className="h-5 w-5" />
+          </span>
+          <span className="font-display text-xl font-semibold tracking-tight text-ink">
+            Zomato<span className="text-accent">.</span>Lite
+          </span>
+        </Link>
+
+        <nav
+          aria-label="Main navigation"
+          className="flex items-center gap-1 sm:gap-2"
+        >
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center rounded-lg px-3 text-small font-medium text-ink transition-colors hover:bg-surface-muted"
+          >
+            Discover
+          </Link>
+          <Link
+            href="/#how-it-works"
+            className="hidden min-h-11 items-center rounded-lg px-3 text-small font-medium text-muted transition-colors hover:bg-surface-muted hover:text-ink md:inline-flex"
+          >
+            How it works
+          </Link>
+          <ThemeToggle />
+        </nav>
+      </div>
+    </header>
+  );
+}
