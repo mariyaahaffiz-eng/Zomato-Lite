@@ -27,7 +27,7 @@ if (!databaseUrl) {
 // Approximate demo positions; distances are measured from Sector 32.
 const places = [
   { id: 1, area: "Sector 32", distanceKm: 0.2, latitude: 28.5655, longitude: 77.3375,
-    address: "Shop 12, Sector 32 Market, Noida, Uttar Pradesh 201301",
+    address: "Sector 32, Noida, Uttar Pradesh 201301",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Ludhiana+Burrito+Sector+32+Noida" },
   { id: 2, area: "Sector 18", distanceKm: 1.3, latitude: 28.5708, longitude: 77.3262,
     address: "14, Sector 18 Market, Noida, Uttar Pradesh 201301",
@@ -76,6 +76,12 @@ try {
     );
     updated += result.length;
   }
+
+  // Ludhiana Burrito is a burrito-and-wrap place, not a general "Indian" one.
+  await sql.query("UPDATE restaurants SET cuisine = $2 WHERE id = $1", [
+    1,
+    "Burritos & Wraps",
+  ]);
 
   console.log(`[relocate] ${updated} restaurants now located in Noida.`);
 } catch (error) {

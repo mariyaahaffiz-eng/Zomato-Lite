@@ -59,12 +59,12 @@ INSERT INTO restaurants (
   address, map_url, opening_hours, is_veg, tags
 ) VALUES
   (
-    1, 'Ludhiana Burrito', 'Indian', 'Sector 32',
+    1, 'Ludhiana Burrito', 'Burritos & Wraps', 'Sector 32',
     'Indian-style burritos wrapped fresh to order — smoky paneer, slow-cooked chicken, and house salsas.',
     'https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=1200',
     'Two burritos packed with grilled chicken, peppers, rice, and lime.',
     450, 28, 0.2, 28.565500, 77.337500,
-    'Shop 12, Sector 32 Market, Noida, Uttar Pradesh 201301',
+    'Sector 32, Noida, Uttar Pradesh 201301',
     'https://www.google.com/maps/search/?api=1&query=Ludhiana+Burrito+Sector+32+Noida',
     '11:00 am – 11:00 pm, daily', FALSE,
     ARRAY['Burritos', 'North Indian', 'Quick bites']
