@@ -94,7 +94,7 @@ export function ReviewForm({ restaurantId, restaurantName }: ReviewFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8"
+      className="mt-8 rounded-3xl border border-line bg-surface p-6 shadow-lift sm:p-8"
     >
       <fieldset>
         <legend className="text-h3 font-semibold text-ink">Your rating</legend>
@@ -153,7 +153,7 @@ export function ReviewForm({ restaurantId, restaurantName }: ReviewFormProps) {
         <button
           type="submit"
           disabled={!canSubmit}
-          className="inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-6 text-small font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-7 text-small font-semibold text-accent-foreground shadow-[0_10px_20px_-10px_rgb(203_32_45/0.8)] transition hover:-translate-y-0.5 hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:hover:translate-y-0"
         >
           {submitting ? "Saving…" : "Submit review"}
         </button>

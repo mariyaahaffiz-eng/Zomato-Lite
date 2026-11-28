@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Discover } from "@/components/Discover";
-import { ArrowRightIcon } from "@/components/Icons";
+import { ArrowRightIcon, MapPinIcon } from "@/components/Icons";
 import { listCuisines, listRestaurants } from "@/lib/restaurants";
 
 export const dynamic = "force-dynamic";
@@ -10,9 +10,9 @@ const OG_IMAGE =
   "https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=1200";
 
 export const metadata: Metadata = {
-  title: "Discover restaurants in Ludhiana",
+  title: "Discover restaurants in Sector 32, Noida",
   description:
-    "Search hand-picked Ludhiana restaurants by dish, cuisine, or area. Compare real review ratings, prices, delivery times, and opening hours before you go.",
+    "Search hand-picked restaurants around Sector 32, Noida by dish, cuisine, or area. Compare real review ratings, prices, delivery times, and opening hours before you go.",
   alternates: {
     canonical: "/",
   },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/",
     title: "Find a place worth going back to | Zomato Lite",
     description:
-      "Eight hand-picked places around Ludhiana. Search by dish, filter by what matters, and read reviews from people who actually ate there.",
+      "Eight hand-picked places in and around Sector 32, Noida. Search by dish, filter by what matters, and read reviews from people who actually ate there.",
     images: [
       {
         url: OG_IMAGE,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Find a place worth going back to | Zomato Lite",
     description:
-      "Eight hand-picked places around Ludhiana. Search by dish, filter by what matters, and read reviews from people who actually ate there.",
+      "Eight hand-picked places in and around Sector 32, Noida. Search by dish, filter by what matters, and read reviews from people who actually ate there.",
     images: [OG_IMAGE],
   },
 };
@@ -61,9 +61,47 @@ export default async function HomePage() {
     listCuisines(),
   ]);
 
+  // The sectors we actually have restaurants in, read from the data so this
+  // line can never drift out of date. Sorted by sector number, not alphabetically.
+  const sectors = Array.from(new Set(restaurants.map((r) => r.area))).sort(
+    (a, b) => a.localeCompare(b, "en", { numeric: true }),
+  );
+
   return (
     <main>
       <Discover restaurants={restaurants} cuisines={cuisines} />
+
+      {sectors.length > 0 && (
+        <section
+          aria-labelledby="coverage-heading"
+          className="border-t border-line bg-surface"
+        >
+          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 sm:px-6 md:flex-row md:items-center">
+            <h2
+              id="coverage-heading"
+              className="flex shrink-0 items-center gap-2 text-small font-semibold text-ink"
+            >
+              <span
+                className="grid h-9 w-9 place-items-center rounded-xl bg-accent-soft text-accent"
+                aria-hidden="true"
+              >
+                <MapPinIcon className="h-5 w-5" />
+              </span>
+              Serving Sector 32, Noida and nearby
+            </h2>
+            <ul className="flex flex-wrap gap-2">
+              {sectors.map((sector) => (
+                <li
+                  key={sector}
+                  className="rounded-full border border-line bg-canvas px-3.5 py-1.5 text-small font-medium text-muted"
+                >
+                  {sector}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section
         id="how-it-works"
@@ -85,10 +123,10 @@ export default async function HomePage() {
             {steps.map((step, index) => (
               <article
                 key={step.title}
-                className="rounded-2xl border border-line bg-surface p-6 shadow-card"
+                className="group rounded-3xl border border-line bg-surface p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-lift"
               >
                 <span
-                  className="font-display text-3xl font-semibold text-accent"
+                  className="grid h-12 w-12 place-items-center rounded-2xl bg-accent-soft font-display text-xl font-semibold text-accent transition-colors group-hover:bg-accent group-hover:text-accent-foreground"
                   aria-hidden="true"
                 >
                   0{index + 1}
@@ -105,24 +143,34 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center">
-          <div>
-            <h2 className="font-display text-h2 text-ink">
-              Not sure where to start?
-            </h2>
-            <p className="mt-2 max-w-lg text-small leading-relaxed text-muted">
-              Start with the highest-rated place this week, or let the filters
-              narrow it down to your budget and your appetite.
-            </p>
+      <section className="mx-auto max-w-6xl px-4 pb-16 pt-4 sm:px-6">
+        <div className="relative isolate overflow-hidden rounded-3xl bg-accent px-6 py-12 text-accent-foreground shadow-lift sm:px-12">
+          <div
+            className="absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full bg-white/10"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute -bottom-24 right-1/3 -z-10 h-56 w-56 rounded-full bg-spice/25"
+            aria-hidden="true"
+          />
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+            <div>
+              <h2 className="font-display text-h1 text-white">
+                Not sure where to start?
+              </h2>
+              <p className="mt-3 max-w-lg text-body leading-relaxed text-white/85">
+                Start with the highest-rated place near Sector 32, or let the
+                filters narrow it down to your budget and your appetite.
+              </p>
+            </div>
+            <Link
+              href="#discover"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 text-small font-semibold text-[#a8192a] transition hover:-translate-y-0.5 hover:bg-white/90"
+            >
+              Browse all places
+              <ArrowRightIcon className="h-4 w-4" />
+            </Link>
           </div>
-          <Link
-            href="#discover"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-small font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
-          >
-            Browse all places
-            <ArrowRightIcon className="h-4 w-4" />
-          </Link>
         </div>
       </section>
     </main>

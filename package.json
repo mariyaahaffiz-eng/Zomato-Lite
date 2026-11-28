@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "db:setup": "node --env-file=.env.local scripts/db-setup.mjs"
+    "db:setup": "node --env-file=.env.local scripts/db-setup.mjs",
+    "db:relocate": "node scripts/relocate-to-noida.mjs",
+    "prebuild": "node scripts/relocate-to-noida.mjs --soft"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",

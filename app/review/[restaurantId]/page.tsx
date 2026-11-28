@@ -28,7 +28,7 @@ export async function generateMetadata({
 
   return {
     title: `Write a review — ${restaurant.name}`,
-    description: `Share what you ordered and how it went at ${restaurant.name} in ${restaurant.area}, Ludhiana.`,
+    description: `Share what you ordered and how it went at ${restaurant.name} in ${restaurant.area}, Noida.`,
     // A blank form is not a search result worth indexing, but the restaurant
     // page it belongs to still is.
     robots: { index: false, follow: true },
@@ -62,7 +62,7 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
           How was {restaurant.name}?
         </h1>
         <p className="mt-2 text-body text-muted">
-          {restaurant.cuisine} · {restaurant.area}
+          {restaurant.cuisine} · {restaurant.area}, Noida
         </p>
       </header>
 

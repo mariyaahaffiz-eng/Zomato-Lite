@@ -2,11 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState, type FormEvent, type ReactNode } from "react";
+import {
+  useMemo,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { RestaurantCard } from "@/components/RestaurantCard";
 import { useFavorites } from "@/components/useFavorites";
 import {
   ArrowRightIcon,
+  ClockIcon,
   CloseIcon,
   HeartIcon,
   LeafIcon,
@@ -22,7 +29,12 @@ import {
   type RestaurantSort,
 } from "@/lib/filters";
 import { haversineKm, type Coordinates } from "@/lib/geo";
-import { formatRating, pluralize } from "@/lib/format";
+import {
+  formatDelivery,
+  formatDistance,
+  formatRating,
+  pluralize,
+} from "@/lib/format";
 import type { CuisineSummary, RestaurantSummary } from "@/lib/restaurants";
 
 type DiscoverProps = {
@@ -89,8 +101,8 @@ function FilterChip({
       disabled={disabled}
       className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-small font-medium transition-colors ${
         active
-          ? "border-accent bg-accent text-accent-foreground"
-          : "border-line bg-surface text-ink hover:border-muted/40 hover:bg-surface-muted"
+          ? "border-accent bg-accent text-accent-foreground shadow-[0_6px_14px_-8px_rgb(203_32_45/0.8)]"
+          : "border-line bg-surface text-ink hover:border-accent/40 hover:bg-accent-soft"
       } ${disabled ? "cursor-wait opacity-70" : ""}`}
     >
       {icon}
@@ -317,61 +329,79 @@ export function Discover({ restaurants, cuisines }: DiscoverProps) {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-surface-muted/70 via-canvas to-canvas">
+      <section className="hero-surface relative overflow-hidden border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
           <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
             <div>
-              <p className="text-label font-semibold uppercase tracking-[0.18em] text-accent">
-                Ludhiana · Restaurant discovery
+              <p className="rise glass inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 text-small font-semibold text-ink shadow-sm">
+                <span
+                  className="relative flex h-2.5 w-2.5"
+                  aria-hidden="true"
+                >
+                  <span className="ping-soft absolute inline-flex h-full w-full rounded-full bg-accent" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
+                </span>
+                Delivering to Sector 32, Noida
               </p>
-              <h1 className="mt-4 font-display text-[2.7rem] leading-[1.03] tracking-[-0.03em] text-ink sm:text-[3.4rem] lg:text-[3.9rem]">
-                Find a place worth going back to.
+              <h1
+                className="rise mt-5 font-display text-[2.7rem] leading-[1.03] tracking-[-0.03em] text-ink sm:text-[3.4rem] lg:text-[3.9rem]"
+                style={{ "--d": "80ms" } as CSSProperties}
+              >
+                Find a place worth{" "}
+                <span className="italic text-accent">going back to.</span>
               </h1>
-              <p className="mt-5 max-w-xl text-body leading-relaxed text-muted">
-                {restaurants.length} hand-picked spots across Ludhiana. Search by
-                the dish you’re craving, compare ratings built from real reviews,
-                and check the price, the wait, and the address before you head
-                out.
+              <p
+                className="rise mt-5 max-w-xl text-body leading-relaxed text-muted"
+                style={{ "--d": "160ms" } as CSSProperties}
+              >
+                {restaurants.length} hand-picked spots in and around Sector 32,
+                Noida. Search by the dish you’re craving, compare ratings built
+                from real reviews, and check the price, the wait, and the
+                address before you head out.
               </p>
 
               <form
                 role="search"
                 onSubmit={handleSearchSubmit}
-                className="relative mt-8 max-w-xl"
+                className="rise relative mt-8 max-w-xl"
+                style={{ "--d": "240ms" } as CSSProperties}
               >
                 <label htmlFor="restaurant-search" className="sr-only">
                   Search restaurants by name, dish, cuisine, or area
                 </label>
-                <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" />
+                <SearchIcon className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-accent" />
                 <input
                   id="restaurant-search"
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Try “biryani”, “dosa”, or “Sector 17”"
+                  placeholder="Try “biryani”, “dosa”, or “Sector 18”"
                   autoComplete="off"
-                  className="h-14 w-full rounded-2xl border border-line bg-surface pl-12 pr-14 text-body text-ink shadow-card placeholder:text-muted/75 focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  className="h-14 w-full rounded-full border border-line bg-surface pl-13 pr-14 text-body text-ink shadow-lift transition-colors placeholder:text-muted/75 focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 />
                 {query.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear search"
-                    className="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl text-muted transition-colors hover:bg-surface-muted hover:text-ink"
+                    className="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-muted hover:text-ink"
                   >
                     <CloseIcon className="h-5 w-5" />
                   </button>
                 )}
               </form>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2">
+              <div
+                className="rise mt-4 flex flex-wrap items-center gap-2"
+                style={{ "--d": "300ms" } as CSSProperties}
+              >
                 <span className="text-small text-muted">Popular right now:</span>
                 {SEARCH_SUGGESTIONS.map((term) => (
                   <button
                     key={term}
                     type="button"
                     onClick={() => setQuery(term)}
-                    className="min-h-11 rounded-full border border-line bg-surface px-3.5 text-small font-medium text-ink transition-colors hover:bg-surface-muted"
+                    className="min-h-11 rounded-full border border-line bg-surface px-3.5 text-small font-medium text-ink transition-colors hover:border-accent/40 hover:bg-accent-soft"
                   >
                     {term}
                   </button>
@@ -401,13 +431,19 @@ export function Discover({ restaurants, cuisines }: DiscoverProps) {
                 )}
               </p>
 
-              <dl className="mt-9 flex flex-wrap gap-x-10 gap-y-4">
+              <dl
+                className="rise mt-7 grid max-w-md grid-cols-3 gap-3"
+                style={{ "--d": "360ms" } as CSSProperties}
+              >
                 {[
                   { label: "Places", value: restaurants.length },
                   { label: "Reviews", value: totalReviews },
                   { label: "Cuisines", value: cuisines.length },
                 ].map((item) => (
-                  <div key={item.label}>
+                  <div
+                    key={item.label}
+                    className="rounded-2xl border border-line bg-surface/80 px-4 py-3 shadow-card backdrop-blur"
+                  >
                     <dt className="text-label font-semibold uppercase tracking-[0.14em] text-muted">
                       {item.label}
                     </dt>
@@ -420,8 +456,15 @@ export function Discover({ restaurants, cuisines }: DiscoverProps) {
             </div>
 
             {featured && (
-              <div className="relative hidden lg:block">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line shadow-lift">
+              <div
+                className="rise relative isolate hidden lg:block"
+                style={{ "--d": "200ms" } as CSSProperties}
+              >
+                <div
+                  className="absolute -inset-3 -z-10 rotate-2 rounded-[2rem] bg-accent/10"
+                  aria-hidden="true"
+                />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line shadow-lift">
                   <Image
                     src={featured.imageUrl}
                     alt={featured.imageAlt}
@@ -431,18 +474,19 @@ export function Discover({ restaurants, cuisines }: DiscoverProps) {
                     className="object-cover"
                   />
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
                     aria-hidden="true"
                   />
+                  <span className="glass absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-label font-semibold text-ink">
+                    <StarIcon className="h-3.5 w-3.5 text-spice" />
+                    Top rated near Sector 32
+                  </span>
                   <div className="absolute inset-x-0 bottom-0 p-6">
-                    <p className="text-label font-semibold uppercase tracking-[0.16em] text-white/75">
-                      Top rated right now
-                    </p>
-                    <p className="mt-2 font-display text-2xl font-semibold text-white">
+                    <p className="font-display text-2xl font-semibold text-white">
                       {featured.name}
                     </p>
                     <p className="mt-1 text-small text-white/80">
-                      {featured.cuisine} · {featured.area}
+                      {featured.cuisine} · {featured.area}, Noida
                     </p>
                     <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-rating px-3 py-1.5 text-small font-semibold text-rating-foreground">
@@ -462,6 +506,24 @@ export function Discover({ restaurants, cuisines }: DiscoverProps) {
                     </div>
                   </div>
                 </div>
+
+                <div className="glass absolute -left-8 top-1/2 flex items-center gap-3 rounded-2xl px-4 py-3 shadow-lift">
+                  <span
+                    className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent"
+                    aria-hidden="true"
+                  >
+                    <ClockIcon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-label font-semibold uppercase tracking-[0.12em] text-muted">
+                      Delivery
+                    </p>
+                    <p className="text-small font-semibold text-ink">
+                      {formatDelivery(featured.deliveryMinutes)} ·{" "}
+                      {formatDistance(featured.distanceKm)}
+                    </p>
+                  </div>
+                </div>
               </div>
             )}
           </div>
@@ -473,7 +535,7 @@ export function Discover({ restaurants, cuisines }: DiscoverProps) {
         aria-labelledby="discover-heading"
         className="mx-auto max-w-6xl scroll-mt-24 px-4 py-10 sm:px-6 sm:py-14"
       >
-        <div className="rounded-2xl border border-line bg-surface p-4 shadow-card sm:p-5">
+        <div className="rounded-3xl border border-line bg-surface p-4 shadow-card sm:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h2
               id="discover-heading"

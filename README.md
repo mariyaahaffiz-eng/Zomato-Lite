@@ -1,6 +1,6 @@
 # Zomato-Lite
 
-A small restaurant discovery app for Ludhiana. Search by the dish you want,
+A small restaurant discovery app for Sector 32, Noida. Search by the dish you want,
 compare ratings computed from real review rows, and check the price and the
 wait before you leave the house.
 
@@ -28,6 +28,22 @@ Open <http://localhost:3000>.
 `DATABASE_URL` must be present in `.env.local`. That file is gitignored.
 `db:setup` drops and recreates the three tables, so any reviews added by hand
 are replaced by the seed data.
+
+### Moving an existing database to Sector 32, Noida
+
+All eight places are located in and around Sector 32, Noida (coordinates and
+distances are approximate demo values). If your database was seeded with the
+older Ludhiana data, **do not** re-run `db:setup` — it would delete real
+reviews. Run this instead:
+
+```bash
+npm run db:relocate   # UPDATEs area, address, map link, coordinates, distance only
+```
+
+It never touches reviews and is safe to run more than once. It also runs
+automatically before `npm run build` (the `prebuild` script), so a Vercel
+deploy brings the database in line with the code. If `DATABASE_URL` is missing
+or the update fails, the build continues and just logs a message.
 
 ## Routes
 
@@ -75,11 +91,11 @@ Optional query parameters:
       "id": 5,
       "name": "Curry & Co.",
       "cuisine": "North Indian",
-      "area": "Model Town",
+      "area": "Sector 34",
       "priceForTwo": 600,
-      "distanceKm": 3.1,
-      "latitude": 30.8926,
-      "longitude": 75.867,
+      "distanceKm": 1.3,
+      "latitude": 28.5588,
+      "longitude": 77.3482,
       "isVeg": false,
       "tags": ["Biryani", "Kebabs", "Late night"],
       "dishes": ["Hyderabadi Chicken Biryani", "Veg Dum Biryani", "..."],

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -45,7 +46,7 @@ export async function generateMetadata({
   const restaurant = await getRestaurantDetail(restaurantId);
   if (!restaurant) return { title: "Restaurant not found" };
 
-  const description = `${restaurant.cuisine} in ${restaurant.area}, Ludhiana. ${restaurant.description}`;
+  const description = `${restaurant.cuisine} in ${restaurant.area}, Noida. ${restaurant.description}`;
   const path = `/restaurant/${restaurant.id}`;
   const socialTitle = `${restaurant.name} — ${restaurant.cuisine} in ${restaurant.area}`;
 
@@ -107,7 +108,7 @@ export default async function RestaurantPage({ params }: RestaurantPageProps) {
       </nav>
 
       <div className="mt-2 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface-muted shadow-lift">
+        <div className="rise relative aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-surface-muted shadow-lift">
           <Image
             src={restaurant.imageUrl}
             alt={restaurant.imageAlt}
@@ -124,7 +125,7 @@ export default async function RestaurantPage({ params }: RestaurantPageProps) {
           )}
         </div>
 
-        <div>
+        <div className="rise" style={{ "--d": "120ms" } as CSSProperties}>
           {restaurant.tags.length > 0 && (
             <p className="text-label font-semibold uppercase tracking-[0.16em] text-accent">
               {restaurant.tags.slice(0, 3).join(" · ")}
@@ -135,7 +136,7 @@ export default async function RestaurantPage({ params }: RestaurantPageProps) {
             {restaurant.name}
           </h1>
           <p className="mt-2 text-body text-muted">
-            {restaurant.cuisine} · {restaurant.area}
+            {restaurant.cuisine} · {restaurant.area}, Noida
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -163,8 +164,8 @@ export default async function RestaurantPage({ params }: RestaurantPageProps) {
             {restaurant.description}
           </p>
 
-          <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
-            <div>
+          <dl className="mt-6 grid max-w-lg grid-cols-3 gap-3">
+            <div className="rounded-2xl border border-line bg-surface px-4 py-3 shadow-card">
               <dt className="text-label font-semibold uppercase tracking-[0.12em] text-muted">
                 Price for two
               </dt>
@@ -172,7 +173,7 @@ export default async function RestaurantPage({ params }: RestaurantPageProps) {
                 {formatPrice(restaurant.priceForTwo)}
               </dd>
             </div>
-            <div>
+            <div className="rounded-2xl border border-line bg-surface px-4 py-3 shadow-card">
               <dt className="text-label font-semibold uppercase tracking-[0.12em] text-muted">
                 Delivery
               </dt>
@@ -180,7 +181,7 @@ export default async function RestaurantPage({ params }: RestaurantPageProps) {
                 {formatDelivery(restaurant.deliveryMinutes)}
               </dd>
             </div>
-            <div>
+            <div className="rounded-2xl border border-line bg-surface px-4 py-3 shadow-card">
               <dt className="text-label font-semibold uppercase tracking-[0.12em] text-muted">
                 Distance
               </dt>
@@ -201,7 +202,7 @@ export default async function RestaurantPage({ params }: RestaurantPageProps) {
             <DetailFavorite id={restaurant.id} name={restaurant.name} />
             <ShareButton
               title={`${restaurant.name} — ${restaurant.cuisine} in ${restaurant.area}`}
-              text={`${restaurant.cuisine} in ${restaurant.area}, Ludhiana. ${restaurant.description}`}
+              text={`${restaurant.cuisine} in ${restaurant.area}, Noida. ${restaurant.description}`}
             />
           </div>
         </div>
@@ -219,7 +220,7 @@ export default async function RestaurantPage({ params }: RestaurantPageProps) {
 
           <section
             aria-labelledby="details-heading"
-            className="rounded-2xl border border-line bg-surface p-6 shadow-card"
+            className="rounded-3xl border border-line bg-surface p-6 shadow-card"
           >
             <h2
               id="details-heading"

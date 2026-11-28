@@ -51,7 +51,8 @@ CREATE INDEX reviews_restaurant_created_idx
   ON reviews (restaurant_id, created_at DESC);
 
 -- Eight sample restaurants. Photos are Pexels demo images.
--- Coordinates are approximate positions for the near-me demo, not survey data.
+-- All eight places sit in and around Sector 32, Noida. Coordinates and
+-- distances (measured from Sector 32) are approximate demo values, not survey data.
 INSERT INTO restaurants (
   id, name, cuisine, area, description, image_url, image_alt,
   price_for_two, delivery_minutes, distance_km, latitude, longitude,
@@ -62,53 +63,53 @@ INSERT INTO restaurants (
     'Indian-style burritos wrapped fresh to order — smoky paneer, slow-cooked chicken, and house salsas.',
     'https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=1200',
     'Two burritos packed with grilled chicken, peppers, rice, and lime.',
-    450, 28, 1.2, 30.909200, 75.833500,
-    'Shop 12, Sector 32 Market, Ludhiana, Punjab 141010',
-    'https://www.google.com/maps/search/?api=1&query=Ludhiana+Burrito+Sector+32+Ludhiana',
+    450, 28, 0.2, 28.565500, 77.337500,
+    'Shop 12, Sector 32 Market, Noida, Uttar Pradesh 201301',
+    'https://www.google.com/maps/search/?api=1&query=Ludhiana+Burrito+Sector+32+Noida',
     '11:00 am – 11:00 pm, daily', FALSE,
     ARRAY['Burritos', 'North Indian', 'Quick bites']
   ),
   (
-    2, 'Punjab Grill House', 'North Indian', 'Sector 17',
+    2, 'Punjab Grill House', 'North Indian', 'Sector 18',
     'Tandoori classics, slow-simmered curries, and fresh naan from the clay oven.',
     'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=1200',
     'A spread of Indian curries, tandoori chicken, and fresh naan.',
-    700, 35, 2.4, 30.893800, 75.853600,
-    '14, Sector 17 Market, Ludhiana, Punjab 141008',
-    'https://www.google.com/maps/search/?api=1&query=Punjab+Grill+House+Sector+17+Ludhiana',
+    700, 35, 1.3, 28.570800, 77.326200,
+    '14, Sector 18 Market, Noida, Uttar Pradesh 201301',
+    'https://www.google.com/maps/search/?api=1&query=Punjab+Grill+House+Sector+18+Noida',
     '12:00 pm – 11:30 pm, daily', FALSE,
     ARRAY['Tandoori', 'Curries', 'Family dining']
   ),
   (
-    3, 'The Green Tiffin', 'Indian', 'Sector 22',
+    3, 'The Green Tiffin', 'Indian', 'Sector 29',
     'Home-style vegetarian thalis and grain bowls, packed with seasonal vegetables and dal.',
     'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1200',
     'A colourful grain bowl with roasted vegetables, greens, and tomatoes.',
-    350, 22, 0.8, 30.909600, 75.844300,
-    '8, Sector 22 Market, Ludhiana, Punjab 141002',
-    'https://www.google.com/maps/search/?api=1&query=The+Green+Tiffin+Sector+22+Ludhiana',
+    350, 22, 1.3, 28.575300, 77.344500,
+    '8, Sector 29 Market, Noida, Uttar Pradesh 201301',
+    'https://www.google.com/maps/search/?api=1&query=The+Green+Tiffin+Sector+29+Noida',
     '8:00 am – 9:30 pm, Mon–Sat', TRUE,
     ARRAY['Thali', 'Home-style', 'Pure veg']
   ),
   (
-    4, 'Bombay Sandwich Co.', 'Street Food', 'Sector 9',
+    4, 'Bombay Sandwich Co.', 'Street Food', 'Sector 27',
     'Mumbai-style toasties, chaat, and cutting chai for a quick, unfussy lunch.',
     'https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg?auto=compress&cs=tinysrgb&w=1200',
     'A stacked sandwich with melted cheese, lettuce, and a side of fries.',
-    250, 18, 1.1, 30.883600, 75.839900,
-    '3, Sector 9 Market, Ludhiana, Punjab 141009',
-    'https://www.google.com/maps/search/?api=1&query=Bombay+Sandwich+Co+Sector+9+Ludhiana',
+    250, 18, 2.1, 28.584000, 77.333000,
+    '3, Sector 27 Market, Noida, Uttar Pradesh 201301',
+    'https://www.google.com/maps/search/?api=1&query=Bombay+Sandwich+Co.+Sector+27+Noida',
     '9:00 am – 10:00 pm, daily', TRUE,
     ARRAY['Sandwiches', 'Chaat', 'Budget friendly']
   ),
   (
-    5, 'Curry & Co.', 'North Indian', 'Model Town',
+    5, 'Curry & Co.', 'North Indian', 'Sector 34',
     'Fragrant biryanis, soft kebabs, and curries built for sharing.',
     'https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=1200',
     'A rich orange curry served with fresh naan and coriander.',
-    600, 30, 3.1, 30.892600, 75.867000,
-    '22, Model Town Main Road, Ludhiana, Punjab 141002',
-    'https://www.google.com/maps/search/?api=1&query=Curry+and+Co+Model+Town+Ludhiana',
+    600, 30, 1.3, 28.558800, 77.348200,
+    '22, Sector 34 Main Road, Noida, Uttar Pradesh 201301',
+    'https://www.google.com/maps/search/?api=1&query=Curry+%26+Co.+Sector+34+Noida',
     '12:00 pm – 12:00 am, daily', FALSE,
     ARRAY['Biryani', 'Kebabs', 'Late night']
   ),
@@ -117,31 +118,31 @@ INSERT INTO restaurants (
     'Mughlai favourites and slow-cooked kormas in a quiet, warmly lit room.',
     'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=1200',
     'Grilled fish with herbs, lemon, and fresh greens on a white plate.',
-    850, 40, 4.0, 30.904800, 75.820600,
-    '5, Sector 35, Ludhiana, Punjab 141001',
-    'https://www.google.com/maps/search/?api=1&query=Saffron+Street+Sector+35+Ludhiana',
+    850, 40, 1.3, 28.554500, 77.340500,
+    '5, Sector 35, Noida, Uttar Pradesh 201301',
+    'https://www.google.com/maps/search/?api=1&query=Saffron+Street+Sector+35+Noida',
     '1:00 pm – 11:00 pm, Tue–Sun', FALSE,
     ARRAY['Mughlai', 'Date night', 'Fine dining']
   ),
   (
-    7, 'Dosa Junction', 'South Indian', 'Sector 15',
+    7, 'Dosa Junction', 'South Indian', 'Sector 16',
     'Crisp dosas, soft idlis, and filter coffee served the way they should be.',
     'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&cs=tinysrgb&w=1200',
     'Two crisp golden dosas on a banana leaf with chutneys and sambar.',
-    300, 20, 1.6, 30.908300, 75.858200,
-    '11, Sector 15 Market, Ludhiana, Punjab 141003',
-    'https://www.google.com/maps/search/?api=1&query=Dosa+Junction+Sector+15+Ludhiana',
+    300, 20, 2.4, 28.579000, 77.318500,
+    '11, Sector 16 Market, Noida, Uttar Pradesh 201301',
+    'https://www.google.com/maps/search/?api=1&query=Dosa+Junction+Sector+16+Noida',
     '7:30 am – 10:30 pm, daily', TRUE,
     ARRAY['Dosa', 'Idli', 'Filter coffee']
   ),
   (
-    8, 'The Cake Room', 'Desserts', 'Sector 8',
+    8, 'The Cake Room', 'Desserts', 'Sector 33',
     'Small-batch cakes, buttery pastries, and a short brunch menu for a slow afternoon.',
     'https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=1200',
     'A stack of pancakes with berries, caramel, and cream.',
-    400, 25, 2.0, 30.879400, 75.850800,
-    '2, Sector 8, Ludhiana, Punjab 141008',
-    'https://www.google.com/maps/search/?api=1&query=The+Cake+Room+Sector+8+Ludhiana',
+    400, 25, 0.8, 28.570500, 77.343800,
+    '2, Sector 33, Noida, Uttar Pradesh 201301',
+    'https://www.google.com/maps/search/?api=1&query=The+Cake+Room+Sector+33+Noida',
     '9:00 am – 8:00 pm, daily', TRUE,
     ARRAY['Cakes', 'Coffee', 'Desserts']
   );

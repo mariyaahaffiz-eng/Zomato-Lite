@@ -1,7 +1,23 @@
 import type { Metadata, Viewport } from "next";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
+
+// Self-hosted by Next at build time, so there is no request to Google when a
+// visitor loads the page and no layout jump when the font arrives.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 
 const SITE_URL = "https://zomato-lite-rosy.vercel.app";
 const OG_IMAGE =
@@ -29,13 +45,14 @@ export const metadata: Metadata = {
     template: "%s | Zomato Lite",
   },
   description:
-    "Discover hand-picked restaurants around Ludhiana, compare real ratings, and leave a review that helps the next person order well.",
+    "Discover hand-picked restaurants in and around Sector 32, Noida, compare real ratings, and leave a review that helps the next person order well.",
   applicationName: "Zomato Lite",
   keywords: [
-    "restaurants in Ludhiana",
+    "restaurants in Noida",
+    "Sector 32 Noida restaurants",
     "restaurant reviews",
     "food discovery",
-    "Ludhiana food",
+    "Noida food",
   ],
   openGraph: {
     type: "website",
@@ -44,7 +61,7 @@ export const metadata: Metadata = {
     siteName: "Zomato Lite",
     title: "Zomato Lite — Good food, close to home",
     description:
-      "Eight hand-picked places around Ludhiana. Search by dish, filter by what matters, and read reviews from people who actually ate there.",
+      "Eight hand-picked places in and around Sector 32, Noida. Search by dish, filter by what matters, and read reviews from people who actually ate there.",
     images: [
       {
         url: OG_IMAGE,
@@ -58,7 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Zomato Lite — Good food, close to home",
     description:
-      "Discover restaurants around Ludhiana, compare real ratings, and leave a useful review.",
+      "Discover restaurants around Sector 32, Noida, compare real ratings, and leave a useful review.",
     images: [OG_IMAGE],
   },
   alternates: {
@@ -74,7 +91,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf8f4" },
+    { media: "(prefers-color-scheme: light)", color: "#fffaf4" },
     { media: "(prefers-color-scheme: dark)", color: "#141110" },
   ],
 };
@@ -83,7 +100,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${jakarta.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

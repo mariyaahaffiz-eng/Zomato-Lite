@@ -4,51 +4,54 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Core palette — warm neutral canvas, deep ink, one crimson accent. */
-  --canvas: #fbf8f4;
+  /* Core palette — warm cream canvas, deep ink, a confident tomato-red accent
+     and a saffron highlight used only for decoration. */
+  --canvas: #fffaf4;
   --surface: #ffffff;
-  --surface-muted: #f4eee7;
-  --ink: #211c19;
-  --muted: #685e56;
-  --line: #e6ddd3;
-  --accent: #b8322a;
-  --accent-hover: #9c2821;
+  --surface-muted: #fbf0e4;
+  --ink: #1d1613;
+  --muted: #6b5d54;
+  --line: #eadccd;
+  --accent: #cb202d;
+  --accent-hover: #a8192a;
   --accent-foreground: #ffffff;
-  --accent-soft: #fbe9e5;
-  --link: #9e2b23;
+  --accent-soft: #fde8e8;
+  --spice: #f2a516;
+  --link: #b01c2b;
   --rating: #1f6f50;
   --rating-foreground: #ffffff;
   --rating-text: #1f6f50;
-  --focus: #b8322a;
+  --focus: #cb202d;
 
   /* Two shadow levels only: resting cards and lifted cards. */
-  --card-shadow: 0 1px 2px rgb(33 28 25 / 0.04),
-    0 10px 30px -18px rgb(33 28 25 / 0.28);
-  --lift-shadow: 0 2px 4px rgb(33 28 25 / 0.05),
-    0 20px 45px -22px rgb(33 28 25 / 0.35);
+  --card-shadow: 0 1px 2px rgb(60 30 15 / 0.05),
+    0 12px 32px -18px rgb(60 30 15 / 0.28);
+  --lift-shadow: 0 2px 4px rgb(60 30 15 / 0.06),
+    0 24px 50px -22px rgb(120 30 20 / 0.4);
 
-  --font-sans-stack: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
-  --font-display-stack: "Iowan Old Style", "Palatino Linotype", Palatino,
-    Georgia, "Times New Roman", serif;
+  --font-sans-stack: var(--font-jakarta), ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display-stack: var(--font-fraunces), "Iowan Old Style",
+    "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
 }
 
 .dark {
-  --canvas: #141110;
-  --surface: #1e1917;
-  --surface-muted: #27211d;
-  --ink: #f7f1eb;
-  --muted: #b9ada3;
-  --line: #3a312b;
-  --accent: #c23e32;
-  --accent-hover: #d45144;
+  --canvas: #14100e;
+  --surface: #201a17;
+  --surface-muted: #2a221e;
+  --ink: #f8f1ea;
+  --muted: #bdaea3;
+  --line: #3b312b;
+  --accent: #d8323f;
+  --accent-hover: #ea4755;
   --accent-foreground: #ffffff;
-  --accent-soft: #3a211d;
-  --link: #f09186;
+  --accent-soft: #3d1c20;
+  --spice: #f5b43a;
+  --link: #ff8d98;
   --rating: #1f6f50;
   --rating-foreground: #ffffff;
   --rating-text: #7fd3aa;
-  --focus: #f09186;
+  --focus: #ff8d98;
 
   --card-shadow: 0 1px 2px rgb(0 0 0 / 0.35),
     0 12px 30px -18px rgb(0 0 0 / 0.8);
@@ -67,6 +70,7 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-soft: var(--accent-soft);
+  --color-spice: var(--spice);
   --color-link: var(--link);
   --color-rating: var(--rating);
   --color-rating-foreground: var(--rating-foreground);
@@ -102,6 +106,7 @@
   --radius-lg: 1rem;
   --radius-xl: 1.25rem;
   --radius-2xl: 1.5rem;
+  --radius-3xl: 1.75rem;
 
   --shadow-card: var(--card-shadow);
   --shadow-lift: var(--lift-shadow);
@@ -176,4 +181,70 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Decoration and motion. Everything here is optional polish: the page  */
+/* reads fine without it, and reduced-motion visitors get none of it.   */
+/* ------------------------------------------------------------------ */
+
+/* Soft, warm light behind the hero: tomato glow top-right, saffron bottom-left. */
+.hero-surface {
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(60rem 30rem at 85% -10%, rgb(203 32 45 / 0.13), transparent 60%),
+    radial-gradient(45rem 28rem at -5% 105%, rgb(242 165 22 / 0.16), transparent 60%);
+}
+
+.dark .hero-surface {
+  background-image:
+    radial-gradient(60rem 30rem at 85% -10%, rgb(216 50 63 / 0.22), transparent 60%),
+    radial-gradient(45rem 28rem at -5% 105%, rgb(245 180 58 / 0.12), transparent 60%);
+}
+
+/* Frosted chip that sits on top of photography or the hero. */
+.glass {
+  background-color: rgb(255 255 255 / 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.55);
+}
+
+.dark .glass {
+  background-color: rgb(32 26 23 / 0.72);
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+/* Entrance animation. Stagger with style={{ "--d": "120ms" }}. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* A gentle "we are open for business" pulse on the location dot. */
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.ping-soft {
+  animation: ping-soft 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }

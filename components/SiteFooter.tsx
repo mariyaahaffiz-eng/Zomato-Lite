@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MapPinIcon } from "@/components/Icons";
 
 export function SiteFooter() {
   return (
@@ -9,8 +10,13 @@ export function SiteFooter() {
             Zomato<span className="text-accent">.</span>Lite
           </p>
           <p className="mt-3 max-w-sm text-small leading-relaxed text-muted">
-            A small restaurant discovery project for Ludhiana. Search by dish,
-            compare real ratings, and leave the next person a useful review.
+            A small restaurant discovery project for Sector 32, Noida. Search by
+            dish, compare real ratings, and leave the next person a useful
+            review.
+          </p>
+          <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-small font-semibold text-ink">
+            <MapPinIcon className="h-4 w-4 text-accent" />
+            Sector 32, Noida, Uttar Pradesh
           </p>
         </div>
 
