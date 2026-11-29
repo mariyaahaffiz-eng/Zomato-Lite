@@ -27,7 +27,7 @@ export function SiteHeader() {
         >
           <Link
             href="/#discover"
-            title="Everything on this site is in and around Sector 32, Noida"
+            title="Based in Sector 32, Noida"
             className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-small font-semibold text-ink transition-colors hover:border-accent/40 hover:bg-accent-soft"
           >
             <MapPinIcon className="h-4 w-4 text-accent" />

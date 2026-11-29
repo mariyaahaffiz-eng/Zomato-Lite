@@ -341,7 +341,7 @@ export function Discover({ restaurants, cuisines }: DiscoverProps) {
                   <span className="ping-soft absolute inline-flex h-full w-full rounded-full bg-accent" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
                 </span>
-                Delivering to Sector 32, Noida
+                Based in Sector 32, Noida · Delivers anywhere
               </p>
               <h1
                 className="rise mt-5 font-display text-[2.7rem] leading-[1.03] tracking-[-0.03em] text-ink sm:text-[3.4rem] lg:text-[3.9rem]"
@@ -354,8 +354,8 @@ export function Discover({ restaurants, cuisines }: DiscoverProps) {
                 className="rise mt-5 max-w-xl text-body leading-relaxed text-muted"
                 style={{ "--d": "160ms" } as CSSProperties}
               >
-                {restaurants.length} hand-picked spots in and around Sector 32,
-                Noida. Search by the dish you’re craving, compare ratings built
+                {restaurants.length} hand-picked spots from Sector 32, Noida.
+                Search by the dish you’re craving, compare ratings built
                 from real reviews, and check the price, the wait, and the
                 address before you head out.
               </p>
@@ -479,7 +479,7 @@ export function Discover({ restaurants, cuisines }: DiscoverProps) {
                   />
                   <span className="glass absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-label font-semibold text-ink">
                     <StarIcon className="h-3.5 w-3.5 text-spice" />
-                    Top rated near Sector 32
+                    Top rated pick
                   </span>
                   <div className="absolute inset-x-0 bottom-0 p-6">
                     <p className="font-display text-2xl font-semibold text-white">

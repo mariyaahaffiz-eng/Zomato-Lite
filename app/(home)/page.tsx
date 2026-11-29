@@ -87,7 +87,7 @@ export default async function HomePage() {
               >
                 <MapPinIcon className="h-5 w-5" />
               </span>
-              Serving Sector 32, Noida and nearby
+              Based in Sector 32, Noida — we deliver anywhere
             </h2>
             <ul className="flex flex-wrap gap-2">
               {sectors.map((sector) => (
@@ -159,7 +159,7 @@ export default async function HomePage() {
                 Not sure where to start?
               </h2>
               <p className="mt-3 max-w-lg text-body leading-relaxed text-white/85">
-                Start with the highest-rated place near Sector 32, or let the
+                Start with the highest-rated place, or let the
                 filters narrow it down to your budget and your appetite.
               </p>
             </div>
