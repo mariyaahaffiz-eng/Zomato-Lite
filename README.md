@@ -1,6 +1,6 @@
 # Zomato-Lite
 
-A small restaurant discovery app for Sector 32, Noida. Search by the dish you want,
+A small restaurant discovery app. Search by the dish you want,
 compare ratings computed from real review rows, and check the price and the
 wait before you leave the house.
 

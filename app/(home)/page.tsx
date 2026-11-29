@@ -10,9 +10,9 @@ const OG_IMAGE =
   "https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=1200";
 
 export const metadata: Metadata = {
-  title: "Discover restaurants in Sector 32, Noida",
+  title: "Discover restaurants",
   description:
-    "Search hand-picked restaurants around Sector 32, Noida by dish, cuisine, or area. Compare real review ratings, prices, delivery times, and opening hours before you go.",
+    "Search hand-picked restaurants by dish, cuisine, or area. Compare real review ratings, prices, delivery times, and opening hours before you go.",
   alternates: {
     canonical: "/",
   },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/",
     title: "Find a place worth going back to | Zomato Lite",
     description:
-      "Eight hand-picked places in and around Sector 32, Noida. Search by dish, filter by what matters, and read reviews from people who actually ate there.",
+      "Hand-picked places to eat. Search by dish, filter by what matters, and read reviews from people who actually ate there.",
     images: [
       {
         url: OG_IMAGE,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Find a place worth going back to | Zomato Lite",
     description:
-      "Eight hand-picked places in and around Sector 32, Noida. Search by dish, filter by what matters, and read reviews from people who actually ate there.",
+      "Hand-picked places to eat. Search by dish, filter by what matters, and read reviews from people who actually ate there.",
     images: [OG_IMAGE],
   },
 };
@@ -87,7 +87,7 @@ export default async function HomePage() {
               >
                 <MapPinIcon className="h-5 w-5" />
               </span>
-              Based in Sector 32, Noida — we deliver anywhere
+              Restaurants in these areas
             </h2>
             <ul className="flex flex-wrap gap-2">
               {sectors.map((sector) => (

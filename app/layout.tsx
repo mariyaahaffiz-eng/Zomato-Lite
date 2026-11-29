@@ -45,11 +45,10 @@ export const metadata: Metadata = {
     template: "%s | Zomato Lite",
   },
   description:
-    "Discover hand-picked restaurants in and around Sector 32, Noida, compare real ratings, and leave a review that helps the next person order well.",
+    "Discover hand-picked restaurants, compare real ratings, and leave a review that helps the next person order well.",
   applicationName: "Zomato Lite",
   keywords: [
     "restaurants in Noida",
-    "Sector 32 Noida restaurants",
     "restaurant reviews",
     "food discovery",
     "Noida food",
@@ -61,7 +60,7 @@ export const metadata: Metadata = {
     siteName: "Zomato Lite",
     title: "Zomato Lite — Good food, close to home",
     description:
-      "Eight hand-picked places in and around Sector 32, Noida. Search by dish, filter by what matters, and read reviews from people who actually ate there.",
+      "Hand-picked places to eat. Search by dish, filter by what matters, and read reviews from people who actually ate there.",
     images: [
       {
         url: OG_IMAGE,
@@ -75,7 +74,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Zomato Lite — Good food, close to home",
     description:
-      "Discover restaurants around Sector 32, Noida, compare real ratings, and leave a useful review.",
+      "Discover restaurants, compare real ratings, and leave a useful review.",
     images: [OG_IMAGE],
   },
   alternates: {
